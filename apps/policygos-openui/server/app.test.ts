@@ -1,10 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { buildPolicyDatasetFixture } from "@policygos/policy-schema";
+import { describe, expect, it, vi } from "vitest";
 import { createPolicyApi } from "./app.js";
 import {
   assertProviderAllowed,
   createReportMetaProvider,
   readServerConfig
 } from "./config.js";
+import type { UsageEvent } from "./usage.js";
 
 describe("PolicyGOS API", () => {
   it("reports local-only runtime state", async () => {
@@ -116,5 +118,200 @@ describe("PolicyGOS API", () => {
         GEMINI_MODEL: "test"
       })
     ).toThrow("POLICYGOS_LOCAL_ONLY");
+  });
+
+  it("does not trust malformed client request IDs", async () => {
+    const app = createPolicyApi(readServerConfig({}), {
+      writeAudit: async () => undefined,
+      writeUsage: async () => undefined
+    });
+    const invalid = await app.request("/api/health", {
+      headers: { "X-Request-Id": "untrusted id with spaces" }
+    });
+    expect(invalid.headers.get("x-request-id")).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+    );
+    const valid = await app.request("/api/health", {
+      headers: { "X-Request-Id": "client-request-123" }
+    });
+    expect(valid.headers.get("x-request-id")).toBe("client-request-123");
+  });
+
+  it("uses the server provider key instead of the caller token and logs append-only usage", async () => {
+    const accessToken = "a".repeat(64);
+    const providerKey = "sk-test-provider-secret";
+    const program =
+      'root = PolicySummary(null, "project-1", [comparison])\n' +
+      'comparison = MetricComparison("indicator-1", ["metric-target"])';
+    let providerAuthorization: string | null = null;
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation(async (_url, init) => {
+      providerAuthorization = new Headers(init?.headers).get("authorization");
+      return Response.json({
+        model: "composer-model",
+        choices: [{ message: { content: JSON.stringify({ program }) } }],
+        usage: { prompt_tokens: 321, completion_tokens: 87 }
+      });
+    });
+    const usageEvents: UsageEvent[] = [];
+    const app = createPolicyApi(
+      readServerConfig({
+        POLICYGOS_DEPLOYMENT: "public",
+        POLICYGOS_ACCESS_TOKENS: JSON.stringify({ reviewer: accessToken }),
+        OCR_API_TOKEN: "b".repeat(64),
+        OPENAI_MODEL: "extractor",
+        OPENAI_API_KEY: providerKey
+      }),
+      {
+        fetch: fetchMock,
+        writeAudit: async () => undefined,
+        writeUsage: async (event) => {
+          usageEvents.push(event);
+        }
+      }
+    );
+
+    const response = await app.request("/api/openui/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+        "X-Request-Id": "req-openui-1"
+      },
+      body: JSON.stringify({
+        dataset: buildPolicyDatasetFixture(),
+        question: "説明してください",
+        audience: "resident"
+      })
+    });
+    expect(response.status).toBe(200);
+    const body = await response.text();
+    expect(body).toBe(program);
+    expect(providerAuthorization).toBe(`Bearer ${providerKey}`);
+    expect(providerAuthorization).not.toContain(accessToken);
+    expect(usageEvents).toEqual([
+      expect.objectContaining({
+        requestId: "req-openui-1",
+        subject: "reviewer",
+        operation: "openui.generate",
+        provider: "openai-compatible",
+        model: "composer-model",
+        inputTokens: 321,
+        outputTokens: 87,
+        durationMs: expect.any(Number)
+      })
+    ]);
+    expect(body).not.toContain(providerKey);
+    expect(JSON.stringify(usageEvents)).not.toContain(providerKey);
+  });
+
+  it("does not expose provider credentials in upstream error bodies", async () => {
+    const providerKey = "sk-test-provider-secret";
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      const app = createPolicyApi(
+        readServerConfig({
+          OPENAI_MODEL: "extractor",
+          OPENAI_API_KEY: providerKey
+        }),
+        {
+          fetch: (async () => new Response("unauthorized", { status: 401 })) as typeof fetch,
+          writeAudit: async () => undefined,
+          writeUsage: async () => undefined
+        }
+      );
+      const response = await app.request("/api/openui/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          dataset: buildPolicyDatasetFixture(),
+          question: "説明してください",
+          audience: "resident"
+        })
+      });
+      expect(response.status).toBe(502);
+      const body = await response.text();
+      expect(body).not.toContain(providerKey);
+      expect(JSON.stringify(consoleError.mock.calls)).not.toContain(providerKey);
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
+  it("records reportmeta token usage and cost for reconciliation", async () => {
+    const usageEvents: UsageEvent[] = [];
+    const app = createPolicyApi(readServerConfig({}), {
+      reportMetaProvider: {
+        name: "fixture",
+        generate: async () => ({
+          value: buildPolicyDatasetFixture(),
+          model: "fixture-model",
+          inputTokens: 111,
+          outputTokens: 222,
+          cost: 0.5,
+          finishReason: "completed"
+        })
+      },
+      writeAudit: async () => undefined,
+      writeUsage: async (event) => {
+        usageEvents.push(event);
+      }
+    });
+    const response = await app.request("/api/reportmeta/extract", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Request-Id": "req-extract-1"
+      },
+      body: JSON.stringify({
+        documents: [
+          {
+            documentId: "document-1",
+            fileName: "evaluation.pdf",
+            ocr: {
+              schemaVersion: "reportmeta-ocr-input-v1",
+              sourceSchemaVersion: "ocr-backend-v1",
+              classification: "digital_text_pdf",
+              extractionPath: "pdf_text_fast_path",
+              engine: { primary: "pymupdf", ocr: null },
+              metadata: {},
+              pages: [
+                {
+                  pageNumber: 1,
+                  text: "地域移動支援事業。地域の移動手段を確保する。住民。利用者満足度。成果指標の目標値は80%とする。",
+                  layoutText: "地域移動支援事業。地域の移動手段を確保する。住民。利用者満足度。成果指標の目標値は80%とする。",
+                  extractionMode: "digital",
+                  ocrEngine: null,
+                  blocks: [],
+                  tables: []
+                },
+                {
+                  pageNumber: 2,
+                  text: "地域移動支援事業。利用者満足度。令和7年度の実績値は76%であった。",
+                  layoutText: "地域移動支援事業。利用者満足度。令和7年度の実績値は76%であった。",
+                  extractionMode: "digital",
+                  ocrEngine: null,
+                  blocks: [],
+                  tables: []
+                }
+              ]
+            }
+          }
+        ]
+      })
+    });
+    expect(response.status).toBe(200);
+    expect(usageEvents).toEqual([
+      expect.objectContaining({
+        requestId: "req-extract-1",
+        subject: "local-reviewer",
+        operation: "reportmeta.extract",
+        provider: "fixture",
+        model: "fixture-model",
+        inputTokens: 111,
+        outputTokens: 222,
+        cost: 0.5,
+        durationMs: expect.any(Number)
+      })
+    ]);
   });
 });

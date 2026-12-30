@@ -2,7 +2,8 @@ import { OcrBackendClient, normalizedOcrDocumentSchema } from "@policygos/docume
 import { policyDatasetSchema } from "@policygos/policy-schema";
 import {
   extractPolicyDataset,
-  ReportMetaError
+  ReportMetaError,
+  type ReportMetaProvider
 } from "@policygos/reportmeta";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { randomUUID } from "node:crypto";
@@ -23,12 +24,15 @@ import {
   type ServerConfig
 } from "./config.js";
 import {
-  requestOpenUiProgram,
-  type OpenUiGenerationRequest
+  requestOpenUiGeneration,
+  type OpenUiGenerationRequest,
+  type OpenUiGenerationResult
 } from "./openui.js";
+import { createUsageWriter, type UsageEvent } from "./usage.js";
 
 const MAX_PDF_BYTES = 50 * 1024 * 1024;
 const MAX_JSON_BYTES = 8 * 1024 * 1024;
+const REQUEST_ID_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
 const STATIC_ROOT = fileURLToPath(new URL("../dist", import.meta.url));
 const INDEX_PATH = fileURLToPath(new URL("../dist/index.html", import.meta.url));
 const reportMetaRequestSchema = z.object({
@@ -56,7 +60,9 @@ export function createPolicyApi(
   dependencies: {
     fetch?: typeof fetch;
     environment?: NodeJS.ProcessEnv;
+    reportMetaProvider?: ReportMetaProvider;
     writeAudit?: ReturnType<typeof createAuditWriter>;
+    writeUsage?: ReturnType<typeof createUsageWriter>;
     staticRoot?: string;
     indexPath?: string;
   } = {}
@@ -66,12 +72,18 @@ export function createPolicyApi(
   const environment = dependencies.environment ?? process.env;
   const writeAudit =
     dependencies.writeAudit ?? createAuditWriter(config.auditLogPath);
+  const writeUsage =
+    dependencies.writeUsage ?? createUsageWriter(config.usageLogPath);
   const staticRoot = dependencies.staticRoot ?? STATIC_ROOT;
   const indexPath = dependencies.indexPath ?? INDEX_PATH;
   let activeOcrRequests = 0;
 
   app.use("*", async (context, next) => {
-    const requestId = context.req.header("x-request-id") ?? randomUUID();
+    const suppliedRequestId = context.req.header("x-request-id");
+    const requestId =
+      suppliedRequestId && REQUEST_ID_PATTERN.test(suppliedRequestId)
+        ? suppliedRequestId
+        : randomUUID();
     context.header("X-Request-Id", requestId);
     context.header("X-Content-Type-Options", "nosniff");
     context.header("X-Frame-Options", "DENY");
@@ -231,7 +243,8 @@ export function createPolicyApi(
 
   app.post("/api/reportmeta/extract", async (context) => {
     const request = reportMetaRequestSchema.parse(await context.req.json());
-    const provider = createReportMetaProvider(environment);
+    const provider =
+      dependencies.reportMetaProvider ?? createReportMetaProvider(environment);
     const result = await extractPolicyDataset(
       {
         documents: request.documents,
@@ -243,6 +256,22 @@ export function createPolicyApi(
       },
       provider
     );
+    await writeUsageEvent(writeUsage, {
+      timestamp: new Date().toISOString(),
+      requestId: readRequestId(context),
+      subject: context.get("subject") ?? "anonymous",
+      operation: "reportmeta.extract",
+      provider: result.provider.name,
+      model: result.provider.model,
+      ...(result.provider.inputTokens !== undefined
+        ? { inputTokens: result.provider.inputTokens }
+        : {}),
+      ...(result.provider.outputTokens !== undefined
+        ? { outputTokens: result.provider.outputTokens }
+        : {}),
+      cost: result.provider.cost,
+      durationMs: result.provider.durationMs
+    });
     return context.json(result);
   });
 
@@ -269,9 +298,9 @@ export function createPolicyApi(
       timedOut = true;
       controller.abort();
     }, 120_000);
-    let program: string;
+    let generation: OpenUiGenerationResult;
     try {
-      program = await requestOpenUiProgram(
+      generation = await requestOpenUiGeneration(
         request,
         config,
         controller.signal,
@@ -285,6 +314,23 @@ export function createPolicyApi(
     } finally {
       clearTimeout(timeout);
     }
+    await writeUsageEvent(writeUsage, {
+      timestamp: new Date().toISOString(),
+      requestId: readRequestId(context),
+      subject: context.get("subject") ?? "anonymous",
+      operation: "openui.generate",
+      provider: "openai-compatible",
+      model: generation.model,
+      ...(generation.inputTokens !== undefined
+        ? { inputTokens: generation.inputTokens }
+        : {}),
+      ...(generation.outputTokens !== undefined
+        ? { outputTokens: generation.outputTokens }
+        : {}),
+      cost: null,
+      durationMs: generation.durationMs
+    });
+    const program = generation.program;
     return streamText(context, async (stream) => {
       for (const line of program.match(/[^\n]*\n|[^\n]+$/g) ?? [program]) {
         await stream.write(line);
@@ -328,4 +374,21 @@ export function createPolicyApi(
   });
 
   return app;
+}
+
+function readRequestId(context: {
+  res: { headers: Headers };
+}): string {
+  return context.res.headers.get("X-Request-Id") ?? "unknown";
+}
+
+async function writeUsageEvent(
+  writeUsage: ReturnType<typeof createUsageWriter>,
+  event: UsageEvent
+): Promise<void> {
+  try {
+    await writeUsage(event);
+  } catch (error) {
+    console.error("Failed to write usage event", error);
+  }
 }

@@ -93,7 +93,7 @@
         },
         "apps::policygos-openui::server::openui.test::openui_provider_adapter::requests_bounded_structured_output_from_the_dedicated_model": {
           "file": "apps/policygos-openui/server/openui.test.ts",
-          "body_hash": "856120ff861a100c4a06d239d3d36d77bb3fb63fcedaadbff135a18f5d0aab9e"
+          "body_hash": "83bd36530cdbcde5a431783b16616a6c5b68bbd0986ed878d4db19eb1d269ebb"
         }
       }
     },
@@ -203,7 +203,7 @@
       "signatures": {
         "apps::policygos-openui::server::app::createPolicyApi": {
           "file": "apps/policygos-openui/server/app.ts",
-          "signature_hash": "981e0eb7cdb136f16369c2c15e252597f6c26ccb106343aba69a52025607c103"
+          "signature_hash": "08bf3b31876e190ab5174829268bc5819fed8b091ada947b5cdeaccb7dd86d96"
         },
         "apps::policygos-openui::server::audit::createAuditWriter": {
           "file": "apps/policygos-openui/server/audit.ts",
@@ -383,7 +383,7 @@
       "signatures": {
         "apps::policygos-openui::server::app::createPolicyApi": {
           "file": "apps/policygos-openui/server/app.ts",
-          "signature_hash": "981e0eb7cdb136f16369c2c15e252597f6c26ccb106343aba69a52025607c103"
+          "signature_hash": "08bf3b31876e190ab5174829268bc5819fed8b091ada947b5cdeaccb7dd86d96"
         }
       }
     },
@@ -435,7 +435,7 @@
         },
         "apps::policygos-openui::server::openui.test::openui_provider_adapter::requests_bounded_structured_output_from_the_dedicated_model": {
           "file": "apps/policygos-openui/server/openui.test.ts",
-          "body_hash": "856120ff861a100c4a06d239d3d36d77bb3fb63fcedaadbff135a18f5d0aab9e"
+          "body_hash": "83bd36530cdbcde5a431783b16616a6c5b68bbd0986ed878d4db19eb1d269ebb"
         }
       }
     },
@@ -477,7 +477,7 @@
       "signatures": {
         "apps::policygos-openui::server::app::createPolicyApi": {
           "file": "apps/policygos-openui/server/app.ts",
-          "signature_hash": "981e0eb7cdb136f16369c2c15e252597f6c26ccb106343aba69a52025607c103"
+          "signature_hash": "08bf3b31876e190ab5174829268bc5819fed8b091ada947b5cdeaccb7dd86d96"
         },
         "apps::policygos-openui::server::audit::createAuditWriter": {
           "file": "apps/policygos-openui/server/audit.ts",

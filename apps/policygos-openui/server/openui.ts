@@ -12,13 +12,33 @@ export interface OpenUiGenerationRequest {
   previousResponse?: string;
 }
 
+export interface OpenUiGenerationResult {
+  program: string;
+  model: string;
+  inputTokens?: number;
+  outputTokens?: number;
+  durationMs: number;
+}
+
 export async function requestOpenUiProgram(
   request: OpenUiGenerationRequest,
   config: ServerConfig,
   signal: AbortSignal,
   fetchImpl: typeof fetch = fetch
 ): Promise<string> {
+  return (
+    await requestOpenUiGeneration(request, config, signal, fetchImpl)
+  ).program;
+}
+
+export async function requestOpenUiGeneration(
+  request: OpenUiGenerationRequest,
+  config: ServerConfig,
+  signal: AbortSignal,
+  fetchImpl: typeof fetch = fetch
+): Promise<OpenUiGenerationResult> {
   assertProviderAllowed(config.openAiBaseUrl, config.localOnly);
+  const startedAt = performance.now();
   const response = await fetchImpl(`${config.openAiBaseUrl}/chat/completions`, {
     method: "POST",
     headers: {
@@ -29,7 +49,6 @@ export async function requestOpenUiProgram(
       model: config.openUiModel,
       stream: false,
       temperature: 0,
-      max_tokens: 768,
       messages: [
         { role: "system", content: `/no_think\n${policyOpenUiSystemPrompt}` },
         {
@@ -62,6 +81,7 @@ export async function requestOpenUiProgram(
     throw new Error(`OpenUI provider returned HTTP ${response.status}`);
   }
   const result = (await response.json()) as {
+    model?: string;
     choices?: Array<{
       message?: {
         content?: string;
@@ -69,7 +89,12 @@ export async function requestOpenUiProgram(
         reasoning_content?: string;
       };
     }>;
+    usage?: {
+      prompt_tokens?: number;
+      completion_tokens?: number;
+    };
   };
+  const durationMs = Math.round(performance.now() - startedAt);
   const message = result.choices?.[0]?.message;
   const raw = message?.content || message?.reasoning || message?.reasoning_content;
   if (!raw) {
@@ -88,7 +113,20 @@ export async function requestOpenUiProgram(
   if (!validation.valid) {
     throw new Error("OpenUI provider returned an invalid or incomplete program");
   }
-  return program;
+  return {
+    program,
+    model:
+      typeof result.model === "string" && result.model
+        ? result.model
+        : config.openUiModel,
+    ...(typeof result.usage?.prompt_tokens === "number"
+      ? { inputTokens: result.usage.prompt_tokens }
+      : {}),
+    ...(typeof result.usage?.completion_tokens === "number"
+      ? { outputTokens: result.usage.completion_tokens }
+      : {}),
+    durationMs
+  };
 }
 
 function buildGenerationPrompt(request: OpenUiGenerationRequest): string {
