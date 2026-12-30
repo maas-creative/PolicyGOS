@@ -1,0 +1,55 @@
+name: Quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: AEL and project checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: pnpm
+      - name: Install AEL 0.2.0
+        shell: bash
+        run: |
+          ael_dir=$(mktemp -d "$RUNNER_TEMP/ael.XXXXXX")
+          cd "$ael_dir"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output ael.tar.gz \
+            https://github.com/0xff-ai/ael/releases/download/v0.2.0/ael-x86_64-unknown-linux-gnu.tar.gz
+          echo '297e39eb608b076fefc2034f05e9b40861d70a663608e2b874427d4cd12f6d29  ael.tar.gz' | shasum -a 256 -c
+          tar -xzf ael.tar.gz
+          test -x "$ael_dir/ael"
+          echo "$ael_dir" >> "$GITHUB_PATH"
+      - run: pnpm install --frozen-lockfile
+      - name: Run quality gate and report architecture changes
+        shell: bash
+        env:
+          AEL_NO_DAEMON: '1'
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push && "$BASE_SHA" =~ ^0{40}$ ]]; then
+            # The first push to a new branch has no previous revision.
+            sh scripts/quality-gate.sh
+          else
+            base=$(git merge-base "$BASE_SHA" HEAD)
+            sh scripts/quality-gate.sh --base "$base" --yes
+            "${AEL_BIN:-ael}" diff --base "$base" HEAD >> "$GITHUB_STEP_SUMMARY"
+          fi

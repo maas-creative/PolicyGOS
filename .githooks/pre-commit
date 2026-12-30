@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+base=$(git rev-parse HEAD)
+tree=$(git write-tree)
+architect=$(git config --type=bool --get ael.architect || :)
+snapshot=$(mktemp -d "${TMPDIR:-/tmp}/policygos-quality.XXXXXX")
+trap 'rm -rf "$snapshot"' EXIT
+trap 'exit 1' HUP INT TERM
+
+# Commit hooks inherit Git's repository/index variables. Clear them for the clone.
+# shellcheck disable=SC2046
+unset $(git rev-parse --local-env-vars)
+git clone --quiet --shared --no-checkout -- "$root" "$snapshot"
+cd "$snapshot"
+git checkout --quiet --detach "$base"
+git read-tree --reset -u "$tree"
+
+# AEL 0.2.0's Apple Silicon npm binary is unavailable from the public registry.
+if [ -z "${AEL_BIN:-}" ] && [ -x /opt/homebrew/bin/ael ]; then
+  export AEL_BIN=/opt/homebrew/bin/ael
+fi
+
+pnpm install --frozen-lockfile --prefer-offline
+if [ "$architect" = true ]; then
+  sh scripts/quality-gate.sh --base "$base" --yes
+else
+  sh scripts/quality-gate.sh --base "$base" </dev/null
+fi

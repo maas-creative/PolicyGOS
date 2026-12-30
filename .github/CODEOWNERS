@@ -1,0 +1,7 @@
+# Architecture and quality-gate files require maintainer review.
+/.ael/ @ukyonagata0105
+/.github/ @ukyonagata0105
+/.githooks/ @ukyonagata0105
+/scripts/quality-gate.sh @ukyonagata0105
+/package.json @ukyonagata0105
+/pnpm-lock.yaml @ukyonagata0105
