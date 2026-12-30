@@ -1,11 +1,11 @@
-# PolicyGos AEL quality gate
+# PolicyGos のコード品質検査
 
 ## 構成
 
-PolicyGos は AEL 0.2.0 のアーキテクチャ検査と、プロジェクト自身の静的検査・テスト・ビルドを2段のゲートで実行します。
+PolicyGos では AEL 0.2.0 によるアーキテクチャ検査と、静的検査・テスト・ビルドをローカルと GitHub Actions の両方で実行します。
 
-- ローカル: `.githooks/pre-commit` がステージ内容の一時スナップショットを作成し、`pnpm install --frozen-lockfile` の後に `scripts/quality-gate.sh` を実行します。
-- GitHub Actions: `.github/workflows/quality.yml` のジョブ **AEL and project checks** が PR と `main` への push で同じゲートを実行し、`ael diff` の結果をジョブサマリーへ出力します。
+- ローカルでは `.githooks/pre-commit` がステージ済みの内容を一時ディレクトリに展開し、`pnpm install --frozen-lockfile` の後に `scripts/quality-gate.sh` を実行します。
+- GitHub Actions では `.github/workflows/quality.yml` の **AEL and project checks** が PR と `main` への push で同じスクリプトを実行し、`ael diff` の結果をジョブサマリーに記録します。
 
 `scripts/quality-gate.sh` の実行順は次のとおりです。
 
@@ -15,13 +15,15 @@ PolicyGos は AEL 0.2.0 のアーキテクチャ検査と、プロジェクト�
 4. `pnpm run type-check`（全ワークスペースの TypeScript 型検査）
 5. LLM 系資格情報を空にした `pnpm test`（Vitest と `node --test`）
 
-PolicyGos のワークスペースパッケージは `exports` が `dist` 配下のビルド済み宣言を指します。既存の `pnpm check` もビルドを最初に実行しているため、型検査とテストがクリーンチェックアウトでも通るよう、ビルドを型検査とテストの前に実行します。E2E はゲートに含めません。
+ワークスペースパッケージの `exports` は `dist` 配下のビルド済み宣言を参照します。クリーンチェックアウトでは先に宣言を生成する必要があるため、`pnpm check` と同じく型検査とテストの前にビルドします。
 
-E2E / Playwright は品質ゲートに含めず、既存の `pnpm check` と `tests/e2e` 側で扱います。Python OCR サービスの pytest も既存の `.github/workflows/ci.yml` の python ジョブで実行します。AEL はアプリの依存に追加しないでください。Apple Silicon 版の npm パッケージが公開レジストリに無く、クリーンインストールを壊します。
+Playwright の E2E テストは `pnpm check` で実行します。Python OCR サービスのテストは `.github/workflows/ci.yml` の `python` ジョブが pytest で実行します。AEL 0.2.0 は Apple Silicon 版の npm パッケージを公開レジストリから取得できないため、ネイティブバイナリを導入してください。
 
 ## ローカル導入
 
-Node.js 24（`package.json` の engines は `>=22.22`）と pnpm 11.9.0、AEL 0.2.0 を使用します。AEL は [v0.2.0 リリース](https://github.com/0xff-ai/ael/releases/tag/v0.2.0) から導入するか、`AEL_BIN` に実行ファイルの絶対パスを設定します。フックは `/opt/homebrew/bin/ael` があればそれを既定で使います。クローンごとに一度だけ次を実行します。
+Node.js 24（`package.json` の `engines` は `>=22.22`）と pnpm 11.9.0、AEL 0.2.0 を使います。AEL は [v0.2.0 リリース](https://github.com/0xff-ai/ael/releases/tag/v0.2.0) から導入してください。フックは `/opt/homebrew/bin/ael` があればそのバイナリを使います。配置先が異なる場合は `AEL_BIN` に絶対パスを指定してください。
+
+クローンごとに一度だけ次を実行します。
 
 ```sh
 git config --local core.hooksPath .githooks
@@ -52,7 +54,7 @@ mkdir -p "$TMPDIR" "$pnpm_config_store_dir" "$pnpm_config_cache_dir"
 
 `.github/CODEOWNERS` は `/.ael/`、`/.github/`、`/.githooks/`、`/scripts/quality-gate.sh`、`/package.json`、`/pnpm-lock.yaml` をメンテナ `@ukyonagata0105` のレビュー対象にします。Code Owner レビューを有効にするため、このファイルを `main` に載せた後に保護設定を適用します。
 
-CI は `--yes` を付けて提案されたアーキテクチャを受け入れ、マージベースに対する `ael diff` をジョブサマリーへ出します。仕様・ロック・ゲートの変更は Code Owner レビューで確認します。
+CI は `--yes` を指定して提案された仕様で検査し、マージベースに対する `ael diff` をジョブサマリーに記録します。仕様、ロックファイル、検査手順を変更した場合は Code Owner がレビューします。
 
 参考: [ブランチ保護設定](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) / [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
 
@@ -69,8 +71,8 @@ CI は `--yes` を付けて提案されたアーキテクチャを受け入れ�
 - `document_ocr_service`: Python FastAPI の OCR サービスと公開 URL 取得制限
 - `project_scripts`: gold 評価・フィクスチャ生成・実サービス確認スクリプト
 
-重要な禁止依存には、ブラウザから Node サーバー・ReportMeta・Node 組み込みモジュールへの import 禁止、共有スキーマからサーバー/UI/OCR への依存禁止、サーバーから Python OCR 実装への直接依存禁止を含みます。
+主な禁止依存はブラウザから Node サーバー・ReportMeta・Node 組み込みモジュールへの import、共有スキーマからサーバー・UI・OCR への依存、サーバーから Python OCR 実装への直接依存です。
 
 ### 既知の限界
 
-AEL 0.2.0 は TypeScript の相対 import を所有ファイルへ解決して `arch/forbidden-dep` を検査しますが、`exports` が `dist` を指す workspace パッケージのエイリアス import（例: `@policygos/reportmeta`）はソース所有へ解決されません。そのため、ブラウザからサーバーや ReportMeta へのパッケージ名 import は AEL 単体では検出されない場合があります。`.github/CODEOWNERS` による `apps/policygos-openui/src` と `.ael/` のレビュー、および `scripts/quality-gate.sh` のビルド・型検査・テストで補完し、パッケージの `exports` をソース条件に対応させる際に AEL の検出範囲も再確認してください。
+AEL 0.2.0 は TypeScript の相対 import をソースファイルに解決し、禁止依存を `arch/forbidden-dep` として報告します。`exports` が `dist` を指すワークスペースパッケージを名前で import した場合、AEL は参照先をソースファイルに結び付けられません。ブラウザ側の変更をレビューするときは、`@policygos/reportmeta` などサーバー向けパッケージの import も確認してください。`exports` にソースを指す条件を追加した場合は、AEL が検出できる範囲を再確認してください。
