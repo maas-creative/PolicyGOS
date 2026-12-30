@@ -16,6 +16,7 @@ export interface ServerConfig {
   rateLimitPerMinute: number;
   maxConcurrentOcr: number;
   auditLogPath: string;
+  usageLogPath: string;
   reportMetaProvider: "local" | "openai" | "gemini" | "ollama";
   reportMetaModel: string;
   reportMetaProviderHost: string;
@@ -106,6 +107,7 @@ export function readServerConfig(
       "POLICYGOS_MAX_CONCURRENT_OCR"
     ),
     auditLogPath: environment.POLICYGOS_AUDIT_LOG_PATH ?? "",
+    usageLogPath: environment.POLICYGOS_USAGE_LOG_PATH ?? "",
     reportMetaProvider,
     reportMetaModel,
     reportMetaProviderHost: new URL(providerUrl).origin,

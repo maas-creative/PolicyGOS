@@ -24,13 +24,14 @@ export async function extractPolicyDataset(
       "At least one OCR document is required"
     );
   }
-  const startedAt = performance.now();
+  const providerStartedAt = performance.now();
   const output = await provider.generate({
     system: REPORTMETA_SYSTEM_INSTRUCTION,
     prompt: buildReportMetaPrompt(request),
     jsonSchema: policyDatasetJsonSchema(),
     ...(request.signal ? { signal: request.signal } : {})
   });
+  const providerDurationMs = Math.round(performance.now() - providerStartedAt);
   const candidate = policyDatasetCandidateSchema.safeParse(output.value);
   if (!candidate.success) {
     throw new ReportMetaError(
@@ -82,7 +83,7 @@ export async function extractPolicyDataset(
         ? { outputTokens: output.outputTokens }
         : {}),
       cost: output.cost ?? null,
-      durationMs: Math.round(performance.now() - startedAt),
+      durationMs: providerDurationMs,
       finishReason: output.finishReason
     }
   };
