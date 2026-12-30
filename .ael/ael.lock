@@ -1,0 +1,844 @@
+{
+  "entities": {
+    "invariant.confirmed_values_require_evidence": {
+      "verifier_symbols": {
+        "packages::policy-schema::src::review.test::metric_review_transitions::does_not_confirm_a_value_without_evidence": {
+          "file": "packages/policy-schema/src/review.test.ts",
+          "body_hash": "7fd0d9f5c255be75433dec849b7ed3e97d126d7af0c9d9d0a65daa95583bd148"
+        }
+      }
+    },
+    "invariant.dataset_version_fails_closed": {
+      "verifier_symbols": {
+        "packages::policy-schema::src::schema.test::policydataset_v1::fails_closed_for_unsupported_versions": {
+          "file": "packages/policy-schema/src/schema.test.ts",
+          "body_hash": "01a8f1a95919c737d634296b4cfb940345756c0f650ead0b9559d9282b3c9f40"
+        }
+      }
+    },
+    "invariant.gold_evaluation_reports_semantic_and_evidence_metrics": {
+      "verifier_files": {
+        "scripts/evaluate-gold.test.mjs": {
+          "content_hash": "cef151417b019d4421198dbf202d20a2b20e13c419e4106c404ecbd3a7ae5884"
+        }
+      }
+    },
+    "invariant.invalid_upload_rejected_before_ocr": {
+      "verifier_symbols": {
+        "apps::policygos-openui::server::app.test::policygos_api::rejects_non_pdf_upload_content_before_contacting_ocr": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "fcf7bbbd8bb3da53804819b20d7885fe7f52ba2538205b24f3535bae27ea14dc"
+        }
+      }
+    },
+    "invariant.ocr_backend_identity_fails_closed": {
+      "verifier_symbols": {
+        "services::document-ocr-adapter::src::adapter.test::ocr_backend_identity::fails_closed_when_the_endpoint_is_not_the_expected_backend": {
+          "file": "services/document-ocr-adapter/src/adapter.test.ts",
+          "body_hash": "c9b1418423ab7e43e2cf693138af3462fca1784a336532b4bda8276b13d9b80f"
+        }
+      }
+    },
+    "invariant.ocr_normalization_preserves_provenance": {
+      "verifier_symbols": {
+        "services::document-ocr-adapter::src::adapter.test::ocr_normalization::preserves_pages_blocks_tables_and_coordinates": {
+          "file": "services/document-ocr-adapter/src/adapter.test.ts",
+          "body_hash": "3b36e82f95e1277ebe5cbabf020b059fb3041be92e2730194db4ad6255df9a1e"
+        }
+      }
+    },
+    "invariant.ocr_response_contract_stable": {
+      "verifier_symbols": {
+        "document_ocr_api::tests::test_service_boundaries::test_async_analyze_and_jobs_routes_keep_existing_contract": {
+          "file": "document_ocr_api/tests/test_service_boundaries.py",
+          "signature_hash": "7ad0225e1e8eb97b13f76c4baed8fd941810ca5599845c377a21ae5ef3c7d192",
+          "body_hash": "12d4e2ad9287f7e92e8ad9cc5624fd1fbc2b14e197e30bf93b89ad0ada68b02c"
+        },
+        "document_ocr_api::tests::test_service_boundaries::test_repair_endpoint_preserves_response_shape": {
+          "file": "document_ocr_api/tests/test_service_boundaries.py",
+          "signature_hash": "77e0658656c282858bee4a37a289e5303bb74617c6f49df328d61dfebaf6e2db",
+          "body_hash": "649d4b04e929dad7d337d04d8b623f1a9882f0c0f69f78bb9e2da7e84a778672"
+        }
+      }
+    },
+    "invariant.ocr_upload_validated_before_network": {
+      "verifier_symbols": {
+        "services::document-ocr-adapter::src::adapter.test::ocr_backend_identity::does_not_contact_the_backend_for_an_invalid_upload": {
+          "file": "services/document-ocr-adapter/src/adapter.test.ts",
+          "body_hash": "431a79d5a837d5a17cf88a26e2e480a74bf317f9e22aac6ba48780dc329d0a15"
+        },
+        "services::document-ocr-adapter::src::adapter.test::pdf_validation::checks_extension_mime_and_magic_bytes": {
+          "file": "services/document-ocr-adapter/src/adapter.test.ts",
+          "body_hash": "d152d925fb8a6ddf7162807375f55054c8ee714a8f65a37a08c846d240b00ee5"
+        }
+      }
+    },
+    "invariant.openui_allowlist_only": {
+      "verifier_symbols": {
+        "packages::policy-openui-library::src::library.test::policygos_openui_library::contains_only_the_allowlisted_project_components": {
+          "file": "packages/policy-openui-library/src/library.test.ts",
+          "body_hash": "26468f1c81910d8bdb6b5c10d6f0cd72725f5bfbd911dae6e8f405be935825c5"
+        },
+        "packages::policy-openui-library::src::library.test::policygos_openui_library::rejects_unknown_components_even_though_openui_parser_is_permissive": {
+          "file": "packages/policy-openui-library/src/library.test.ts",
+          "body_hash": "e8ffdb29f895cbc1ecb63e017cfb6431359d8f45dde7d586f430659a60599865"
+        }
+      }
+    },
+    "invariant.openui_generation_uses_confirmed_values": {
+      "verifier_symbols": {
+        "apps::policygos-openui::server::openui.test::openui_provider_adapter::rejects_an_incomplete_program_inside_valid_json": {
+          "file": "apps/policygos-openui/server/openui.test.ts",
+          "body_hash": "59e71d90cd97478adc639d650e2548a92a9b18435e610e732fdd9d4cc7f05256"
+        },
+        "apps::policygos-openui::server::openui.test::openui_provider_adapter::requests_bounded_structured_output_from_the_dedicated_model": {
+          "file": "apps/policygos-openui/server/openui.test.ts",
+          "body_hash": "856120ff861a100c4a06d239d3d36d77bb3fb63fcedaadbff135a18f5d0aab9e"
+        }
+      }
+    },
+    "invariant.openui_rejects_incomplete_program": {
+      "verifier_symbols": {
+        "packages::policy-openui-library::src::library.test::policygos_openui_library::accepts_a_valid_id_bound_response": {
+          "file": "packages/policy-openui-library/src/library.test.ts",
+          "body_hash": "af202d92169f4f86bc1102689e6301b319df6a2667deb2e3a51868969ffdace9"
+        },
+        "packages::policy-openui-library::src::library.test::policygos_openui_library::rejects_unresolved_references_after_streaming_completes": {
+          "file": "packages/policy-openui-library/src/library.test.ts",
+          "body_hash": "354d551c163fc9a0f105399589db7a78e9c768893f8a21f87e33851b8a385ef4"
+        }
+      }
+    },
+    "invariant.public_deployment_fails_closed": {
+      "verifier_symbols": {
+        "apps::policygos-openui::server::app.test::policygos_api::fails_closed_when_public_deployment_secrets_are_missing": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "29f8473a8beb54aba7c2cc456eb5066be509659ea5c8cb5f46f60e877a6d3ca7"
+        },
+        "apps::policygos-openui::server::app.test::policygos_api::requires_a_named_bearer_token_in_public_deployment": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "7688bcdfb9840992b5f3f5456a64492c53d4f88e0542ac0b796223758633cbd5"
+        }
+      }
+    },
+    "invariant.remote_providers_blocked_in_local_only": {
+      "verifier_symbols": {
+        "apps::policygos-openui::server::app.test::policygos_api::blocks_explicitly_remote_gemini_processing_in_local_only_mode": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "5636d8a5974c084e6f39eff8f4f042f6fb8b5cb5f88c4c89365d702a9493cceb"
+        },
+        "apps::policygos-openui::server::app.test::policygos_api::blocks_remote_providers_in_local_only_mode": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "46504e7a89c1e816fc1f8d6caf964bc4aab654c1f383ed1221f1c999f3e44ad2"
+        }
+      }
+    },
+    "invariant.reportmeta_output_validated_and_grounded": {
+      "verifier_symbols": {
+        "services::reportmeta::src::extract.test::reportmeta_extraction::derives_evidence_coordinates_and_table_location_from_ocr_not_provider_output": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "dcc8c4f990d78f3b85c6fa87cf1b0cbebb3a33b49770b16120355f535a3966a0"
+        },
+        "services::reportmeta::src::extract.test::reportmeta_extraction::rejects_provider_output_that_changes_the_supplied_document_identity": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "c105f22d83821e341b95873f90e6ac646be2ad4037121aaa9d685ebda527e772"
+        },
+        "services::reportmeta::src::extract.test::reportmeta_extraction::repairs_a_dangling_metric_evidence_reference_from_the_quoted_value": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "e61be3e172b4ccc8382c01a77e7a38f196e61bbfc18ac0a4046f288735fcdc36"
+        },
+        "services::reportmeta::src::extract.test::reportmeta_extraction::validates_provider_output_and_records_execution_metadata": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "a3b8a306f1881767c0720e3d0cdefd77f3ebae789fbf76bd7edea3ca8726894b"
+        }
+      }
+    },
+    "invariant.reportmeta_provider_failures_fail_closed": {
+      "verifier_symbols": {
+        "services::reportmeta::src::extract.test::openai_provider::fails_closed_on_a_refusal": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "ce7cd5a014afc199c1cad76e22684f13f20eb9bd89c4d0f736131d58994c579f"
+        },
+        "services::reportmeta::src::extract.test::reportmeta_extraction::does_not_treat_invalid_structured_output_as_success": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "5f618ccd18b7b5be059b413c15a3ed31069c2486dd6da60c75f8414c3122bb50"
+        }
+      }
+    },
+    "invariant.review_history_preserves_before_after": {
+      "verifier_symbols": {
+        "packages::policy-schema::src::review.test::metric_review_transitions::confirms_a_value_and_records_an_auditable_event": {
+          "file": "packages/policy-schema/src/review.test.ts",
+          "body_hash": "f38c73158ce99c917e963208592ae359c78b5acbd34e10ad22ebc44d9ee2ebf4"
+        },
+        "packages::policy-schema::src::review.test::metric_review_transitions::corrects_a_value_without_losing_the_extracted_value": {
+          "file": "packages/policy-schema/src/review.test.ts",
+          "body_hash": "a5d2e00714eedbc19b5b87e45683143329a286e9dc0bdb6e09ced5e1347a95fe"
+        },
+        "packages::policy-schema::src::review.test::metric_review_transitions::restores_the_value_from_review_history": {
+          "file": "packages/policy-schema/src/review.test.ts",
+          "body_hash": "66c4b106411c81f32922eedb020488807277aa71ca820bec40fba8181eda0153"
+        }
+      }
+    },
+    "invariant.source_discovery_deduplicates_pdfs": {
+      "verifier_symbols": {
+        "document_ocr_api::tests::test_service_boundaries::test_discover_source_follows_child_pages_and_dedupes": {
+          "file": "document_ocr_api/tests/test_service_boundaries.py",
+          "signature_hash": "edba492ecb3b337736481ee933bee0a77d7c14b1bb38a4a4f1d4a65f26a5594f",
+          "body_hash": "b30c8db2c094159beb776a00d649ca32078df6dfb4f7cb5a51064bf04fe1d3f9"
+        }
+      }
+    },
+    "invariant.source_fetch_rejects_private_networks": {
+      "verifier_symbols": {
+        "document_ocr_api::tests::test_service_boundaries::test_source_fetch_rejects_private_network": {
+          "file": "document_ocr_api/tests/test_service_boundaries.py",
+          "signature_hash": "4cf911e9009349275f2bd5f3e5e9de9bb301f6367faff8915ced1f283c6a147e",
+          "body_hash": "783934ebd35bb52ac5708aae4381b0125e3d23d6f65662f3c9489d0895ec2319"
+        }
+      }
+    },
+    "component.api_server": {
+      "signatures": {
+        "apps::policygos-openui::server::app::createPolicyApi": {
+          "file": "apps/policygos-openui/server/app.ts",
+          "signature_hash": "981e0eb7cdb136f16369c2c15e252597f6c26ccb106343aba69a52025607c103"
+        },
+        "apps::policygos-openui::server::audit::createAuditWriter": {
+          "file": "apps/policygos-openui/server/audit.ts",
+          "signature_hash": "ece5495ef6013097ebd758fbf167adb5b7d265742f1f69760295eeade2543845"
+        },
+        "apps::policygos-openui::server::auth::createAuthMiddleware": {
+          "file": "apps/policygos-openui/server/auth.ts",
+          "signature_hash": "f2ea990953eb0016ac6d5b94031eda40940c12382aa626ebe40d7cd27caa90b5"
+        },
+        "apps::policygos-openui::server::config::createReportMetaProvider": {
+          "file": "apps/policygos-openui/server/config.ts",
+          "signature_hash": "db9624816ae11c2095d0b1d7ad8421371eb61ce485e1d080eac2e03f9529eb94"
+        },
+        "apps::policygos-openui::server::config::readServerConfig": {
+          "file": "apps/policygos-openui/server/config.ts",
+          "signature_hash": "0e30de64f9f40b184eb70b2279af7e11fa5bb1b59cfeaf88e9ad3a0e0d779756"
+        },
+        "apps::policygos-openui::server::openui::requestOpenUiProgram": {
+          "file": "apps/policygos-openui/server/openui.ts",
+          "signature_hash": "6a39c4e12fe2e1ff1681151f2a879eb0f5a51b300cfbf9128f32d306f167ed8d"
+        }
+      }
+    },
+    "component.document_ocr_adapter": {
+      "signatures": {
+        "services::document-ocr-adapter::src::client::OcrBackendClient": {
+          "file": "services/document-ocr-adapter/src/client.ts",
+          "signature_hash": "a157d2af7d2c5590522d9b1e0964666719d043fe9a9a452c3fef817a5e0cc3ec"
+        },
+        "services::document-ocr-adapter::src::errors::OcrAdapterError": {
+          "file": "services/document-ocr-adapter/src/errors.ts",
+          "signature_hash": "25ffb06bac01064f44a669485b3f1e852de627b48e12e339fc3be70d86b15aa7"
+        },
+        "services::document-ocr-adapter::src::fileValidation::validatePdfUpload": {
+          "file": "services/document-ocr-adapter/src/fileValidation.ts",
+          "signature_hash": "2ff14862f97393caefdf5cd55348983e0d427ebe732fe40c82761f99ba646f67"
+        },
+        "services::document-ocr-adapter::src::normalize::normalizeOcrDocument": {
+          "file": "services/document-ocr-adapter/src/normalize.ts",
+          "signature_hash": "c11bf362a4d80eae43921615007726527e44b459c40dc5a9ed77002f5e11b0b4"
+        }
+      }
+    },
+    "component.document_ocr_service": {
+      "signatures": {
+        "document_ocr_api::document_backend::get_backend_capabilities": {
+          "file": "document_ocr_api/document_backend.py",
+          "signature_hash": "35495b9f9f4d42959015a8ff066ad4309c54612b02ffb5e29a1401c0b6eec72c"
+        },
+        "document_ocr_api::main::require_internal_token": {
+          "file": "document_ocr_api/main.py",
+          "signature_hash": "c3537574757749740a1660af1a9ddebcc01836c871120174b955c0570ff23f57"
+        },
+        "document_ocr_api::services::jobs_service::JobService": {
+          "file": "document_ocr_api/services/jobs_service.py",
+          "signature_hash": "273fa3d862ce1afebed42d864d86f207367f3a4ceef170ba5a0b040ba3033084"
+        },
+        "document_ocr_api::services::source_service::validate_public_url": {
+          "file": "document_ocr_api/services/source_service.py",
+          "signature_hash": "49b6d4089105e7c3a4647f46a7e7a67275e85635767b6a42ccc0dce180a12e61"
+        }
+      }
+    },
+    "component.openui_library": {
+      "signatures": {
+        "packages::policy-openui-library::src::SafePolicyRenderer::SafePolicyRenderer": {
+          "file": "packages/policy-openui-library/src/SafePolicyRenderer.tsx",
+          "signature_hash": "5c23a4786be337343f70a9ace27f24aa60aa4e585b472ef7d20842e1ca8ef3c1"
+        },
+        "packages::policy-openui-library::src::actions::parseAllowedPolicyAction": {
+          "file": "packages/policy-openui-library/src/actions.ts",
+          "signature_hash": "ea44bb365b550fdc142453d9da42f10e52a0b52aea559ab228a3d0a60f927e91"
+        },
+        "packages::policy-openui-library::src::library::policyOpenUiLibrary": {
+          "file": "packages/policy-openui-library/src/library.ts",
+          "signature_hash": "ffcd87a7753955a8ac463aee80cee706e19d8f576e6f85425b65219b555b7ad4"
+        },
+        "packages::policy-openui-library::src::library::validatePolicyOpenUiResponse": {
+          "file": "packages/policy-openui-library/src/library.ts",
+          "signature_hash": "bee3e0395e46a1c88296ec0fce3710a57dc5e04234abed6109c35dac072e2dd5"
+        }
+      }
+    },
+    "component.policy_schema": {
+      "signatures": {
+        "packages::policy-schema::src::review::reviewMetricValue": {
+          "file": "packages/policy-schema/src/review.ts",
+          "signature_hash": "b374eb655f12c755a2dec4dea2e3fbf27dbc71f2fabb340f597b02e257f34675"
+        },
+        "packages::policy-schema::src::schema::POLICY_DATASET_SCHEMA_VERSION": {
+          "file": "packages/policy-schema/src/schema.ts",
+          "signature_hash": "841e899bb01715347724927e9727721078ec94d21f0bf79b935a9379b203aa00"
+        },
+        "packages::policy-schema::src::schema::policyDatasetSchema": {
+          "file": "packages/policy-schema/src/schema.ts",
+          "signature_hash": "618d7dcdb7aec86dc5899bb229ab20d4055aa132df9aebbc0077b74acf8ca007"
+        },
+        "packages::policy-schema::src::validation::parsePolicyDataset": {
+          "file": "packages/policy-schema/src/validation.ts",
+          "signature_hash": "d7446604cb4c36885d1a406f1e8806e29877ed1df5d130bc2d723ea2a114f1ee"
+        }
+      }
+    },
+    "component.project_scripts": {
+      "signatures": {
+        "scripts::create_policy_fixture::create_fixture": {
+          "file": "scripts/create_policy_fixture.py",
+          "signature_hash": "2ddb52f457825447440740a1c97a3a7eae51fa0f97d934ef81083ab4aeaaeedc"
+        },
+        "scripts::lib::evaluate-gold::evaluateGold": {
+          "file": "scripts/lib/evaluate-gold.mjs",
+          "signature_hash": "edc8ef1534390d2c76e412432cd6551f4debcffb380ab6bf5d8512b242565dff"
+        }
+      }
+    },
+    "component.reportmeta": {
+      "signatures": {
+        "services::reportmeta::src::errors::ReportMetaError": {
+          "file": "services/reportmeta/src/errors.ts",
+          "signature_hash": "22982a9189212ee5e665fabdb7546ae69b7e8278601d78403ed7704c5ac6ee8b"
+        },
+        "services::reportmeta::src::extract::extractPolicyDataset": {
+          "file": "services/reportmeta/src/extract.ts",
+          "signature_hash": "93d5256e8ab21d483f46de59b6c0b3a2e5d70f8badcd802cc053b8f5ca06736a"
+        },
+        "services::reportmeta::src::ground::groundPolicyDataset": {
+          "file": "services/reportmeta/src/ground.ts",
+          "signature_hash": "5e80b96117d29f7a75efe00142e64a67b887664dd03ee85ecca184383aa66364"
+        },
+        "services::reportmeta::src::providers::gemini::GeminiStructuredOutputProvider": {
+          "file": "services/reportmeta/src/providers/gemini.ts",
+          "signature_hash": "49196ffe23b5071940e178344aaa20ed5eead5f1077d42d96427390ed812a4e5"
+        },
+        "services::reportmeta::src::providers::ollama::OllamaStructuredOutputProvider": {
+          "file": "services/reportmeta/src/providers/ollama.ts",
+          "signature_hash": "a0ce6d65c5329282da3d7daf3d85985589d0af37190dcd9e2b49cfc6c1184efe"
+        },
+        "services::reportmeta::src::providers::openai::OpenAiStructuredOutputProvider": {
+          "file": "services/reportmeta/src/providers/openai.ts",
+          "signature_hash": "8910ef14cc9053c4b18088461fb501e16f0b912757fcaa2bb451efd021eceb11"
+        }
+      }
+    },
+    "component.web_client": {
+      "signatures": {
+        "apps::policygos-openui::src::App::App": {
+          "file": "apps/policygos-openui/src/App.tsx",
+          "signature_hash": "89a0d7ea3cb0e2476a5cd70ddd748c32c3578d2c6c49060ccfb3015783fdf189"
+        },
+        "apps::policygos-openui::src::api::generateOpenUi": {
+          "file": "apps/policygos-openui/src/api.ts",
+          "signature_hash": "fc1793d073d7c46d50ec9873b8bccaf1d9441d26708aaac16f4ba925e4df2f5f"
+        },
+        "apps::policygos-openui::src::api::setAccessToken": {
+          "file": "apps/policygos-openui/src/api.ts",
+          "signature_hash": "ec763a89516ceda29d826c61140712244f4ade0bcf711fd7e571baafd3e1d6ce"
+        },
+        "apps::policygos-openui::src::storage::ensureWorkspaceOwner": {
+          "file": "apps/policygos-openui/src/storage.ts",
+          "signature_hash": "eca024b5bd8a03cf90d765393fedc1b469ba0ef98d6fea80c992d1a80f138b05"
+        },
+        "apps::policygos-openui::src::storage::savePolicyDataset": {
+          "file": "apps/policygos-openui/src/storage.ts",
+          "signature_hash": "805ade60c28589cacb6860785bb108e76d8c24e12451b1e84fe6f17bb53bc7f0"
+        }
+      }
+    },
+    "state.api_server::auth_rate_windows": {
+      "signatures": {
+        "apps::policygos-openui::server::auth::createAuthMiddleware": {
+          "file": "apps/policygos-openui/server/auth.ts",
+          "signature_hash": "f2ea990953eb0016ac6d5b94031eda40940c12382aa626ebe40d7cd27caa90b5"
+        }
+      }
+    },
+    "state.api_server::ocr_concurrency_slots": {
+      "signatures": {
+        "apps::policygos-openui::server::app::createPolicyApi": {
+          "file": "apps/policygos-openui/server/app.ts",
+          "signature_hash": "981e0eb7cdb136f16369c2c15e252597f6c26ccb106343aba69a52025607c103"
+        }
+      }
+    },
+    "state.web_client::browser_workspace_store": {
+      "signatures": {
+        "apps::policygos-openui::src::storage::ensureWorkspaceOwner": {
+          "file": "apps/policygos-openui/src/storage.ts",
+          "signature_hash": "eca024b5bd8a03cf90d765393fedc1b469ba0ef98d6fea80c992d1a80f138b05"
+        },
+        "apps::policygos-openui::src::storage::loadPolicyDataset": {
+          "file": "apps/policygos-openui/src/storage.ts",
+          "signature_hash": "0d2f3e76b3723eb803e8139c6e4310315e8ced5476042a5bb2ec49f5af378c80"
+        },
+        "apps::policygos-openui::src::storage::savePolicyDataset": {
+          "file": "apps/policygos-openui/src/storage.ts",
+          "signature_hash": "805ade60c28589cacb6860785bb108e76d8c24e12451b1e84fe6f17bb53bc7f0"
+        },
+        "apps::policygos-openui::src::storage::saveSourcePdf": {
+          "file": "apps/policygos-openui/src/storage.ts",
+          "signature_hash": "6714c514f2d616d257c1e854c60bfc3aa7bf3846f39c202b8a8e023fb9180714"
+        }
+      }
+    },
+    "operation.api_server::authenticate_request": {
+      "signatures": {
+        "apps::policygos-openui::server::auth::createAuthMiddleware": {
+          "file": "apps/policygos-openui/server/auth.ts",
+          "signature_hash": "f2ea990953eb0016ac6d5b94031eda40940c12382aa626ebe40d7cd27caa90b5"
+        }
+      },
+      "verifier_symbols": {
+        "apps::policygos-openui::server::app.test::policygos_api::requires_a_named_bearer_token_in_public_deployment": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "7688bcdfb9840992b5f3f5456a64492c53d4f88e0542ac0b796223758633cbd5"
+        }
+      }
+    },
+    "operation.api_server::generate_openui_program": {
+      "signatures": {
+        "apps::policygos-openui::server::openui::requestOpenUiProgram": {
+          "file": "apps/policygos-openui/server/openui.ts",
+          "signature_hash": "6a39c4e12fe2e1ff1681151f2a879eb0f5a51b300cfbf9128f32d306f167ed8d"
+        }
+      },
+      "verifier_symbols": {
+        "apps::policygos-openui::server::openui.test::openui_provider_adapter::rejects_an_incomplete_program_inside_valid_json": {
+          "file": "apps/policygos-openui/server/openui.test.ts",
+          "body_hash": "59e71d90cd97478adc639d650e2548a92a9b18435e610e732fdd9d4cc7f05256"
+        },
+        "apps::policygos-openui::server::openui.test::openui_provider_adapter::requests_bounded_structured_output_from_the_dedicated_model": {
+          "file": "apps/policygos-openui/server/openui.test.ts",
+          "body_hash": "856120ff861a100c4a06d239d3d36d77bb3fb63fcedaadbff135a18f5d0aab9e"
+        }
+      }
+    },
+    "operation.api_server::load_server_config": {
+      "signatures": {
+        "apps::policygos-openui::server::config::assertProviderAllowed": {
+          "file": "apps/policygos-openui/server/config.ts",
+          "signature_hash": "ee8daa237ec5995b32dd00b75e222f7e4e4ae667b9b8b5f19329d5594f19ac5e"
+        },
+        "apps::policygos-openui::server::config::createReportMetaProvider": {
+          "file": "apps/policygos-openui/server/config.ts",
+          "signature_hash": "db9624816ae11c2095d0b1d7ad8421371eb61ce485e1d080eac2e03f9529eb94"
+        },
+        "apps::policygos-openui::server::config::readServerConfig": {
+          "file": "apps/policygos-openui/server/config.ts",
+          "signature_hash": "0e30de64f9f40b184eb70b2279af7e11fa5bb1b59cfeaf88e9ad3a0e0d779756"
+        }
+      },
+      "verifier_symbols": {
+        "apps::policygos-openui::server::app.test::policygos_api::blocks_explicitly_remote_gemini_processing_in_local_only_mode": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "5636d8a5974c084e6f39eff8f4f042f6fb8b5cb5f88c4c89365d702a9493cceb"
+        },
+        "apps::policygos-openui::server::app.test::policygos_api::blocks_remote_providers_in_local_only_mode": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "46504e7a89c1e816fc1f8d6caf964bc4aab654c1f383ed1221f1c999f3e44ad2"
+        },
+        "apps::policygos-openui::server::app.test::policygos_api::fails_closed_when_public_deployment_secrets_are_missing": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "29f8473a8beb54aba7c2cc456eb5066be509659ea5c8cb5f46f60e877a6d3ca7"
+        },
+        "apps::policygos-openui::server::app.test::policygos_api::reports_local_only_runtime_state": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "675e8e3a6588af2cad08fea09d76e8ea6b05f874c37077b395faf7abbfdfb081"
+        }
+      }
+    },
+    "operation.api_server::serve_http_api": {
+      "signatures": {
+        "apps::policygos-openui::server::app::createPolicyApi": {
+          "file": "apps/policygos-openui/server/app.ts",
+          "signature_hash": "981e0eb7cdb136f16369c2c15e252597f6c26ccb106343aba69a52025607c103"
+        },
+        "apps::policygos-openui::server::audit::createAuditWriter": {
+          "file": "apps/policygos-openui/server/audit.ts",
+          "signature_hash": "ece5495ef6013097ebd758fbf167adb5b7d265742f1f69760295eeade2543845"
+        }
+      },
+      "verifier_symbols": {
+        "apps::policygos-openui::server::app.test::policygos_api::rejects_non_pdf_upload_content_before_contacting_ocr": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "fcf7bbbd8bb3da53804819b20d7885fe7f52ba2538205b24f3535bae27ea14dc"
+        },
+        "apps::policygos-openui::server::app.test::policygos_api::reports_local_only_runtime_state": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "675e8e3a6588af2cad08fea09d76e8ea6b05f874c37077b395faf7abbfdfb081"
+        },
+        "apps::policygos-openui::server::app.test::policygos_api::requires_a_named_bearer_token_in_public_deployment": {
+          "file": "apps/policygos-openui/server/app.test.ts",
+          "body_hash": "7688bcdfb9840992b5f3f5456a64492c53d4f88e0542ac0b796223758633cbd5"
+        }
+      }
+    },
+    "operation.document_ocr_adapter::analyze_sync": {
+      "signatures": {
+        "services::document-ocr-adapter::src::client::OcrBackendClient::analyzeSync": {
+          "file": "services/document-ocr-adapter/src/client.ts",
+          "signature_hash": "8f1bc99ad45ae83d650468f8d1b713e2688fde3e8f6a0e36ca811f2a136ad1ef"
+        },
+        "services::document-ocr-adapter::src::fileValidation::validatePdfUpload": {
+          "file": "services/document-ocr-adapter/src/fileValidation.ts",
+          "signature_hash": "2ff14862f97393caefdf5cd55348983e0d427ebe732fe40c82761f99ba646f67"
+        }
+      },
+      "verifier_symbols": {
+        "services::document-ocr-adapter::src::adapter.test::ocr_backend_identity::does_not_contact_the_backend_for_an_invalid_upload": {
+          "file": "services/document-ocr-adapter/src/adapter.test.ts",
+          "body_hash": "431a79d5a837d5a17cf88a26e2e480a74bf317f9e22aac6ba48780dc329d0a15"
+        },
+        "services::document-ocr-adapter::src::adapter.test::ocr_backend_identity::fails_closed_when_the_endpoint_is_not_the_expected_backend": {
+          "file": "services/document-ocr-adapter/src/adapter.test.ts",
+          "body_hash": "c9b1418423ab7e43e2cf693138af3462fca1784a336532b4bda8276b13d9b80f"
+        },
+        "services::document-ocr-adapter::src::adapter.test::pdf_validation::checks_extension_mime_and_magic_bytes": {
+          "file": "services/document-ocr-adapter/src/adapter.test.ts",
+          "body_hash": "d152d925fb8a6ddf7162807375f55054c8ee714a8f65a37a08c846d240b00ee5"
+        }
+      }
+    },
+    "operation.document_ocr_adapter::normalize_document": {
+      "signatures": {
+        "services::document-ocr-adapter::src::normalize::normalizeOcrDocument": {
+          "file": "services/document-ocr-adapter/src/normalize.ts",
+          "signature_hash": "c11bf362a4d80eae43921615007726527e44b459c40dc5a9ed77002f5e11b0b4"
+        },
+        "services::document-ocr-adapter::src::normalize::parseBackendResult": {
+          "file": "services/document-ocr-adapter/src/normalize.ts",
+          "signature_hash": "cbbba641f9b4a50604545bce5a884e7ebd47c7e023e769a4b4f4256edc62cc7b"
+        }
+      },
+      "verifier_symbols": {
+        "services::document-ocr-adapter::src::adapter.test::ocr_normalization::preserves_pages_blocks_tables_and_coordinates": {
+          "file": "services/document-ocr-adapter/src/adapter.test.ts",
+          "body_hash": "3b36e82f95e1277ebe5cbabf020b059fb3041be92e2730194db4ad6255df9a1e"
+        }
+      }
+    },
+    "operation.document_ocr_service::analyze_document": {
+      "signatures": {
+        "document_ocr_api::services::analysis_service::analyze_document_sync": {
+          "file": "document_ocr_api/services/analysis_service.py",
+          "signature_hash": "bffccb6b15efbc29f7f425c079bf4e81cce06c6342bf42ccd1575f103124e66a"
+        },
+        "document_ocr_api::services::analysis_service::process_job_background": {
+          "file": "document_ocr_api/services/analysis_service.py",
+          "signature_hash": "f3c4b68358961aaef1d2f9113d2c1b3c1cc905531f3e6c3e6dd5538541290a15"
+        },
+        "document_ocr_api::services::analysis_service::submit_async_analysis": {
+          "file": "document_ocr_api/services/analysis_service.py",
+          "signature_hash": "c7fd6da4c868c1165a435c87ea2d09b6725831ee4c61865fb757a25b147f0563"
+        }
+      },
+      "verifier_symbols": {
+        "document_ocr_api::tests::test_service_boundaries::test_async_analyze_and_jobs_routes_keep_existing_contract": {
+          "file": "document_ocr_api/tests/test_service_boundaries.py",
+          "signature_hash": "7ad0225e1e8eb97b13f76c4baed8fd941810ca5599845c377a21ae5ef3c7d192",
+          "body_hash": "12d4e2ad9287f7e92e8ad9cc5624fd1fbc2b14e197e30bf93b89ad0ada68b02c"
+        }
+      }
+    },
+    "operation.document_ocr_service::enforce_access_token": {
+      "signatures": {
+        "document_ocr_api::main::require_internal_token": {
+          "file": "document_ocr_api/main.py",
+          "signature_hash": "c3537574757749740a1660af1a9ddebcc01836c871120174b955c0570ff23f57"
+        }
+      }
+    },
+    "operation.document_ocr_service::fetch_public_source": {
+      "signatures": {
+        "document_ocr_api::services::source_service::discover_source": {
+          "file": "document_ocr_api/services/source_service.py",
+          "signature_hash": "1e998ea23ec105c8940f8f78ef696cba012b406c5da7df183e570e09c638a0da"
+        },
+        "document_ocr_api::services::source_service::fetch_source_pdf": {
+          "file": "document_ocr_api/services/source_service.py",
+          "signature_hash": "ec216d50aaf76994ce8f93972c2bf2d7f00de887e77c56d7527e0dfacd648b40"
+        },
+        "document_ocr_api::services::source_service::get_public_url": {
+          "file": "document_ocr_api/services/source_service.py",
+          "signature_hash": "af4f9d04c919b4f018b30ec30abcfba4bb61ebdaed3b91efcce2a2b4e32ca1e5"
+        },
+        "document_ocr_api::services::source_service::validate_public_url": {
+          "file": "document_ocr_api/services/source_service.py",
+          "signature_hash": "49b6d4089105e7c3a4647f46a7e7a67275e85635767b6a42ccc0dce180a12e61"
+        }
+      },
+      "verifier_symbols": {
+        "document_ocr_api::tests::test_service_boundaries::test_discover_source_follows_child_pages_and_dedupes": {
+          "file": "document_ocr_api/tests/test_service_boundaries.py",
+          "signature_hash": "edba492ecb3b337736481ee933bee0a77d7c14b1bb38a4a4f1d4a65f26a5594f",
+          "body_hash": "b30c8db2c094159beb776a00d649ca32078df6dfb4f7cb5a51064bf04fe1d3f9"
+        },
+        "document_ocr_api::tests::test_service_boundaries::test_discover_source_raises_502_when_listing_fetch_fails": {
+          "file": "document_ocr_api/tests/test_service_boundaries.py",
+          "signature_hash": "1df6723e81bf78c96304b15db48b97feb172a189a266685eea24eea7253add54",
+          "body_hash": "996063d0af7155be551fc0611b2747b3b53f2682eee14af662627676cbf01a35"
+        },
+        "document_ocr_api::tests::test_service_boundaries::test_fetch_source_pdf_returns_filename_content_and_media_type": {
+          "file": "document_ocr_api/tests/test_service_boundaries.py",
+          "signature_hash": "294e46ee2a253feb6a10504b3896a83856a8dee588bbb4125c27e43a71243dd7",
+          "body_hash": "338fe8f4a9cfaee84a68b280a004f4b49362a6dcac149b467427a12975d7c36d"
+        },
+        "document_ocr_api::tests::test_service_boundaries::test_source_fetch_rejects_private_network": {
+          "file": "document_ocr_api/tests/test_service_boundaries.py",
+          "signature_hash": "4cf911e9009349275f2bd5f3e5e9de9bb301f6367faff8915ced1f283c6a147e",
+          "body_hash": "783934ebd35bb52ac5708aae4381b0125e3d23d6f65662f3c9489d0895ec2319"
+        }
+      }
+    },
+    "operation.document_ocr_service::run_repair": {
+      "signatures": {
+        "document_ocr_api::services::repair_service::run_opencode_repair": {
+          "file": "document_ocr_api/services/repair_service.py",
+          "signature_hash": "88c85321ce4d73b745eaaaf7de86f83bf33dc11355d23ef90ebc75f353a061f6"
+        }
+      },
+      "verifier_symbols": {
+        "document_ocr_api::tests::test_service_boundaries::test_repair_endpoint_preserves_response_shape": {
+          "file": "document_ocr_api/tests/test_service_boundaries.py",
+          "signature_hash": "77e0658656c282858bee4a37a289e5303bb74617c6f49df328d61dfebaf6e2db",
+          "body_hash": "649d4b04e929dad7d337d04d8b623f1a9882f0c0f69f78bb9e2da7e84a778672"
+        }
+      }
+    },
+    "operation.openui_library::render_safe_program": {
+      "signatures": {
+        "packages::policy-openui-library::src::SafePolicyRenderer::SafePolicyRenderer": {
+          "file": "packages/policy-openui-library/src/SafePolicyRenderer.tsx",
+          "signature_hash": "5c23a4786be337343f70a9ace27f24aa60aa4e585b472ef7d20842e1ca8ef3c1"
+        },
+        "packages::policy-openui-library::src::actions::parseAllowedPolicyAction": {
+          "file": "packages/policy-openui-library/src/actions.ts",
+          "signature_hash": "ea44bb365b550fdc142453d9da42f10e52a0b52aea559ab228a3d0a60f927e91"
+        }
+      }
+    },
+    "operation.openui_library::validate_program": {
+      "signatures": {
+        "packages::policy-openui-library::src::library::policyOpenUiLibrary": {
+          "file": "packages/policy-openui-library/src/library.ts",
+          "signature_hash": "ffcd87a7753955a8ac463aee80cee706e19d8f576e6f85425b65219b555b7ad4"
+        },
+        "packages::policy-openui-library::src::library::validatePolicyOpenUiResponse": {
+          "file": "packages/policy-openui-library/src/library.ts",
+          "signature_hash": "bee3e0395e46a1c88296ec0fce3710a57dc5e04234abed6109c35dac072e2dd5"
+        }
+      },
+      "verifier_symbols": {
+        "packages::policy-openui-library::src::library.test::policygos_openui_library::accepts_a_valid_id_bound_response": {
+          "file": "packages/policy-openui-library/src/library.test.ts",
+          "body_hash": "af202d92169f4f86bc1102689e6301b319df6a2667deb2e3a51868969ffdace9"
+        },
+        "packages::policy-openui-library::src::library.test::policygos_openui_library::contains_only_the_allowlisted_project_components": {
+          "file": "packages/policy-openui-library/src/library.test.ts",
+          "body_hash": "26468f1c81910d8bdb6b5c10d6f0cd72725f5bfbd911dae6e8f405be935825c5"
+        },
+        "packages::policy-openui-library::src::library.test::policygos_openui_library::rejects_unknown_components_even_though_openui_parser_is_permissive": {
+          "file": "packages/policy-openui-library/src/library.test.ts",
+          "body_hash": "e8ffdb29f895cbc1ecb63e017cfb6431359d8f45dde7d586f430659a60599865"
+        },
+        "packages::policy-openui-library::src::library.test::policygos_openui_library::rejects_unresolved_references_after_streaming_completes": {
+          "file": "packages/policy-openui-library/src/library.test.ts",
+          "body_hash": "354d551c163fc9a0f105399589db7a78e9c768893f8a21f87e33851b8a385ef4"
+        }
+      }
+    },
+    "operation.policy_schema::parse_dataset": {
+      "signatures": {
+        "packages::policy-schema::src::validation::migratePolicyDataset": {
+          "file": "packages/policy-schema/src/validation.ts",
+          "signature_hash": "21baed7b2ee3c654edd21b25f3f3c375f3976fc25b75c12d19830b1df4d4791b"
+        },
+        "packages::policy-schema::src::validation::parsePolicyDataset": {
+          "file": "packages/policy-schema/src/validation.ts",
+          "signature_hash": "d7446604cb4c36885d1a406f1e8806e29877ed1df5d130bc2d723ea2a114f1ee"
+        },
+        "packages::policy-schema::src::validation::policyDatasetJsonSchema": {
+          "file": "packages/policy-schema/src/validation.ts",
+          "signature_hash": "3dd2588c01071f1bd2198cb632301dacf7ac24c06b9612b5a5d456bc08c045d6"
+        }
+      },
+      "verifier_symbols": {
+        "packages::policy-schema::src::schema.test::policydataset_v1::accepts_a_valid_fixture": {
+          "file": "packages/policy-schema/src/schema.test.ts",
+          "body_hash": "e2483c0774414606d897055eb6fd78da3f94afc0d185bb017be2ac729092a917"
+        },
+        "packages::policy-schema::src::schema.test::policydataset_v1::exports_json_schema_from_the_same_zod_schema": {
+          "file": "packages/policy-schema/src/schema.test.ts",
+          "body_hash": "dc87f1cd3b34b3a66223079c604beb52a62ce5ba636688bdfc63cbacabfec310"
+        },
+        "packages::policy-schema::src::schema.test::policydataset_v1::fails_closed_for_unsupported_versions": {
+          "file": "packages/policy-schema/src/schema.test.ts",
+          "body_hash": "01a8f1a95919c737d634296b4cfb940345756c0f650ead0b9559d9282b3c9f40"
+        }
+      }
+    },
+    "operation.policy_schema::review_metric_value": {
+      "signatures": {
+        "packages::policy-schema::src::review::reviewMetricValue": {
+          "file": "packages/policy-schema/src/review.ts",
+          "signature_hash": "b374eb655f12c755a2dec4dea2e3fbf27dbc71f2fabb340f597b02e257f34675"
+        }
+      },
+      "verifier_symbols": {
+        "packages::policy-schema::src::review.test::metric_review_transitions::confirms_a_value_and_records_an_auditable_event": {
+          "file": "packages/policy-schema/src/review.test.ts",
+          "body_hash": "f38c73158ce99c917e963208592ae359c78b5acbd34e10ad22ebc44d9ee2ebf4"
+        },
+        "packages::policy-schema::src::review.test::metric_review_transitions::corrects_a_value_without_losing_the_extracted_value": {
+          "file": "packages/policy-schema/src/review.test.ts",
+          "body_hash": "a5d2e00714eedbc19b5b87e45683143329a286e9dc0bdb6e09ced5e1347a95fe"
+        },
+        "packages::policy-schema::src::review.test::metric_review_transitions::does_not_confirm_a_value_without_evidence": {
+          "file": "packages/policy-schema/src/review.test.ts",
+          "body_hash": "7fd0d9f5c255be75433dec849b7ed3e97d126d7af0c9d9d0a65daa95583bd148"
+        },
+        "packages::policy-schema::src::review.test::metric_review_transitions::restores_the_value_from_review_history": {
+          "file": "packages/policy-schema/src/review.test.ts",
+          "body_hash": "66c4b106411c81f32922eedb020488807277aa71ca820bec40fba8181eda0153"
+        }
+      }
+    },
+    "operation.project_scripts::evaluate_gold": {
+      "signatures": {
+        "scripts::lib::evaluate-gold::evaluateGold": {
+          "file": "scripts/lib/evaluate-gold.mjs",
+          "signature_hash": "edc8ef1534390d2c76e412432cd6551f4debcffb380ab6bf5d8512b242565dff"
+        }
+      },
+      "verifier_files": {
+        "scripts/evaluate-gold.test.mjs": {
+          "content_hash": "cef151417b019d4421198dbf202d20a2b20e13c419e4106c404ecbd3a7ae5884"
+        }
+      }
+    },
+    "operation.reportmeta::extract_policy_dataset": {
+      "signatures": {
+        "services::reportmeta::src::extract::extractPolicyDataset": {
+          "file": "services/reportmeta/src/extract.ts",
+          "signature_hash": "93d5256e8ab21d483f46de59b6c0b3a2e5d70f8badcd802cc053b8f5ca06736a"
+        },
+        "services::reportmeta::src::ground::groundPolicyDataset": {
+          "file": "services/reportmeta/src/ground.ts",
+          "signature_hash": "5e80b96117d29f7a75efe00142e64a67b887664dd03ee85ecca184383aa66364"
+        },
+        "services::reportmeta::src::repair::repairCandidateReferences": {
+          "file": "services/reportmeta/src/repair.ts",
+          "signature_hash": "432d9076a9a782155e317abf1e6bb2760c2e263fe25fdef698b07d306e70c860"
+        }
+      },
+      "verifier_symbols": {
+        "services::reportmeta::src::extract.test::openai_provider::accepts_structured_output_returned_in_a_local_model_reasoning_field": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "6aca60fdbb1b322182cbb88ddbee82672d90f3c394d09a08faa622b2c8a7574e"
+        },
+        "services::reportmeta::src::extract.test::openai_provider::fails_closed_on_a_refusal": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "ce7cd5a014afc199c1cad76e22684f13f20eb9bd89c4d0f736131d58994c579f"
+        },
+        "services::reportmeta::src::extract.test::reportmeta_extraction::accepts_and_preserves_multiple_supplied_document_identities": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "b4f0a0e01a89abfcd3637b4b1c4137307a51ccbbb5c7ed0c52e408e27335ae81"
+        },
+        "services::reportmeta::src::extract.test::reportmeta_extraction::derives_evidence_coordinates_and_table_location_from_ocr_not_provider_output": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "dcc8c4f990d78f3b85c6fa87cf1b0cbebb3a33b49770b16120355f535a3966a0"
+        },
+        "services::reportmeta::src::extract.test::reportmeta_extraction::does_not_treat_invalid_structured_output_as_success": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "5f618ccd18b7b5be059b413c15a3ed31069c2486dd6da60c75f8414c3122bb50"
+        },
+        "services::reportmeta::src::extract.test::reportmeta_extraction::isolates_untrusted_ocr_text_in_the_prompt": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "bfe3bf5500d95e6f2ecbe5f5c232f38a98621d2b970d484c5cd52bf8b911d4fc"
+        },
+        "services::reportmeta::src::extract.test::reportmeta_extraction::rejects_provider_output_that_changes_the_supplied_document_identity": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "c105f22d83821e341b95873f90e6ac646be2ad4037121aaa9d685ebda527e772"
+        },
+        "services::reportmeta::src::extract.test::reportmeta_extraction::repairs_a_dangling_metric_evidence_reference_from_the_quoted_value": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "e61be3e172b4ccc8382c01a77e7a38f196e61bbfc18ac0a4046f288735fcdc36"
+        },
+        "services::reportmeta::src::extract.test::reportmeta_extraction::validates_provider_output_and_records_execution_metadata": {
+          "file": "services/reportmeta/src/extract.test.ts",
+          "body_hash": "a3b8a306f1881767c0720e3d0cdefd77f3ebae789fbf76bd7edea3ca8726894b"
+        }
+      }
+    },
+    "operation.web_client::call_policygos_api": {
+      "signatures": {
+        "apps::policygos-openui::src::api::analyzePdf": {
+          "file": "apps/policygos-openui/src/api.ts",
+          "signature_hash": "a2eff74d0a2cfe0658014b1d7cfd601c2e1fd774b09a1ccfb983d545fa12c7fc"
+        },
+        "apps::policygos-openui::src::api::authorizedFetch": {
+          "file": "apps/policygos-openui/src/api.ts",
+          "signature_hash": "b32447b2b1eb732baa84b6d0f8be6b79beba80900892a53045171e85f1ba2433"
+        },
+        "apps::policygos-openui::src::api::extractPolicyDatasetFromOcr": {
+          "file": "apps/policygos-openui/src/api.ts",
+          "signature_hash": "711f0cfd3a3709ae85da8182674c32a1bc7799844c4c8870285e21124a6429fb"
+        },
+        "apps::policygos-openui::src::api::generateOpenUi": {
+          "file": "apps/policygos-openui/src/api.ts",
+          "signature_hash": "fc1793d073d7c46d50ec9873b8bccaf1d9441d26708aaac16f4ba925e4df2f5f"
+        },
+        "apps::policygos-openui::src::api::setAccessToken": {
+          "file": "apps/policygos-openui/src/api.ts",
+          "signature_hash": "ec763a89516ceda29d826c61140712244f4ade0bcf711fd7e571baafd3e1d6ce"
+        }
+      }
+    },
+    "operation.web_client::persist_workspace": {
+      "signatures": {
+        "apps::policygos-openui::src::storage::clearWorkspace": {
+          "file": "apps/policygos-openui/src/storage.ts",
+          "signature_hash": "a0642826885b0dddb3a07941ff1326320e92ccaf77c6b2d9a7215efe52f73773"
+        },
+        "apps::policygos-openui::src::storage::ensureWorkspaceOwner": {
+          "file": "apps/policygos-openui/src/storage.ts",
+          "signature_hash": "eca024b5bd8a03cf90d765393fedc1b469ba0ef98d6fea80c992d1a80f138b05"
+        },
+        "apps::policygos-openui::src::storage::loadPolicyDataset": {
+          "file": "apps/policygos-openui/src/storage.ts",
+          "signature_hash": "0d2f3e76b3723eb803e8139c6e4310315e8ced5476042a5bb2ec49f5af378c80"
+        },
+        "apps::policygos-openui::src::storage::savePolicyDataset": {
+          "file": "apps/policygos-openui/src/storage.ts",
+          "signature_hash": "805ade60c28589cacb6860785bb108e76d8c24e12451b1e84fe6f17bb53bc7f0"
+        }
+      }
+    }
+  }
+}
