@@ -7,6 +7,12 @@ PolicyGOSは、政策評価PDFをOCRし、出典ページに結び付いた構�
 
 [サービス紹介サイト](https://maas-creative.github.io/PolicyGOS/)
 
+## 公開OSS版の位置づけ
+
+このリポジトリ（`maas-creative/PolicyGOS`）はPolicyGOSの公開OSS版です。[タグ `v1.0.0-oss`](https://github.com/maas-creative/PolicyGOS/tree/v1.0.0-oss)を基準に、Researchチームが学術研究、公開参照、再現性の維持のために管理しています。
+
+現行のデスクトップOSおよび商用・業務向け機能は、MaaS Creative社（`maas-creative`）が非公開リポジトリ `policygos-desktop` で独立して管理しています。
+
 ## 構成
 
 - `services/document-ocr-adapter`: 既存Yomitoku系OCR APIを検査し、ページ・ブロック・表を共通形式へ変換します。
